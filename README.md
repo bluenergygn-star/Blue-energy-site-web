@@ -1,47 +1,33 @@
-# blue energy · site vitrine (Next.js)
+# blue energy · site vitrine
 
-Site d'une page conforme à la maquette « Landing page ». Next.js 15, sans autre dépendance.
+Site d'une page, conforme à la maquette « Landing page » : accueil, promesse (Livré. Pesé. Sécurisé.), quatre étapes, application, dépôts, prix, questions, appel à l'action, pied de page.
 
-Les **prix homologués**, les **consignes** et la **liste des dépôts avec leur stock** sont lus dans Supabase côté serveur. La page est régénérée toutes les 5 minutes : un prix changé dans le dashboard apparaît sur le site 5 minutes plus tard au plus. Si Supabase ne répond pas, le site affiche les valeurs par défaut.
+Fichiers statiques sans dépendance (HTML, CSS, JavaScript) : ils s'hébergent partout.
 
-## Lancer en local
+## Avant la mise en ligne : `config.js`
 
-Prérequis : Node.js 18.18 ou plus récent.
+Renseignez vos coordonnées dans `config.js`. Tant qu'un champ est vide, l'élément correspondant est masqué (aucun « [NUMÉRO] » n'apparaît sur le site).
 
-```bash
-cd site_web_nextjs
-npm install
-npm run dev        # http://localhost:3000
-```
-
-## Vos coordonnées : `src/config.ts`
-
-| Champ | Effet |
+| Champ | Effet sur le site |
 |---|---|
-| `whatsapp` | « Commandez sur WhatsApp », bouton « Commander », pied de page (déjà rempli : 224627552943) |
-| `email` | pied de page (déjà rempli : bluenergygn@gmail.com) |
-| `emergencyPhone` | « Appelez le … » dans l'encadré fuite de gaz |
-| `rccm` | pied de page |
-| `appStoreUrl`, `playStoreUrl` | boutons des stores (sinon : « l'application arrive bientôt ») |
-| `facebook`, `instagram`, `tiktok` | colonne « Suivez-nous » (masquée si tout est vide) |
+| `whatsapp` | lien « Commandez sur WhatsApp », bouton « Commander », pied de page (format : `224620000000`) |
+| `emergencyPhone` | « Appelez le … » dans l'encadré fuite de gaz (sinon, consignes de sécurité) |
+| `email`, `rccm` | pied de page |
+| `appStoreUrl`, `playStoreUrl` | boutons des stores (sinon, message « l'application arrive bientôt ») |
+| `facebook`, `instagram`, `tiktok` | icônes « Suivez-nous » |
 
-Un champ vide masque l'élément : aucun « [NUMÉRO] » n'apparaît.
+## Données en direct
 
-## Mise en ligne sur Vercel
+Le site lit dans Supabase, en lecture publique :
+- les **prix homologués** et les **consignes** (table `prices`), modifiables depuis le dashboard (Dépôts et stock → Prix homologués) ;
+- la **liste des dépôts** avec leur stock de 6 kg et 12,5 kg (vue `v_sites`).
 
-1. Mettez le dossier sur GitHub, puis importez-le sur vercel.com (ou `npx vercel` dans le dossier).
-2. Ajoutez les variables d'environnement `NEXT_PUBLIC_SUPABASE_URL` et `NEXT_PUBLIC_SUPABASE_ANON_KEY` (valeurs dans `.env.local`).
-3. Déployez, puis reliez votre nom de domaine dans les réglages du projet Vercel.
+Si Supabase ne répond pas, le site affiche les valeurs par défaut.
 
-## Structure
+## Mise en ligne
 
-```
-src/app/page.tsx        la page (sections, chargement des prix et des dépôts)
-src/app/layout.tsx      titre, description, polices
-src/app/globals.css     styles
-src/components/         menu, étapes, questions, boutons des stores, illustration
-src/lib/data.ts         lecture Supabase
-src/config.ts           vos coordonnées
-public/img/             écrans de l'application, logo
-```
-"# Blue-energy-site-web" 
+Déposez le contenu du dossier chez n'importe quel hébergeur de site statique :
+- **Netlify** ou **Vercel** : glisser-déposer le dossier ;
+- **hébergement classique** (cPanel, FTP) : envoyer les fichiers dans `public_html`.
+
+Pour tester sur l'ordinateur, double-cliquez sur `index.html`.

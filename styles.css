@@ -1,4 +1,9 @@
 /* blue energy · site vitrine */
+@font-face { font-family: "Figtree"; font-weight: 500; font-display: swap; src: url(fonts/figtree-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url(fonts/figtree-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; font-display: swap; src: url(fonts/figtree-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url(fonts/inter-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url(fonts/inter-latin-500-normal.woff2) format("woff2"); }
 
 :root {
   --blue: #0b4fbf;
@@ -11,8 +16,8 @@
   --line: #e8ecf2;
   --red: #b3261e;
   --green: #1e8e3e;
-  --head: var(--font-figtree), var(--font-inter), system-ui, sans-serif;
-  --body: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --head: "Figtree", "Inter", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -49,7 +54,7 @@ section { padding-block: 72px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; }
 .brand b { font-family: var(--head); font-size: 26px; font-weight: 600; color: var(--blue); letter-spacing: -.02em; }
 .brand small { color: #6b7380; font-size: 15px; margin-top: 6px; }
-.sym { width: 34px; height: 34px; border-radius: 9px; background: var(--blue) url("/img/drop.svg") center / 64% no-repeat; flex-shrink: 0; }
+.sym { width: 34px; height: 34px; border-radius: 9px; background: var(--blue) url("img/drop.svg") center / 64% no-repeat; flex-shrink: 0; }
 .links { display: flex; gap: 30px; margin-inline: auto; font-weight: 500; }
 .links a { color: #2a303a; }
 .links a:hover { color: var(--blue); }

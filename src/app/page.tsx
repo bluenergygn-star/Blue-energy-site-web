@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { HeroArt } from "@/components/HeroArt";
-import { Faq, Nav, Reveal, SoonNote, Steps, StoreLink, Year } from "@/components/client";
+import { CountUp, Faq, Nav, NavLinks, Reveal, SoonNote, Steps, StoreLink, Year } from "@/components/client";
 import { displayPhone, SITE, WHATSAPP_URL } from "@/config";
 import { gnf, loadPrices, loadSites } from "@/lib/data";
 
@@ -22,6 +22,14 @@ const FAQ = [
   { q: "Quelles zones livrez-vous ?", a: "Conakry, à partir de nos dépôts et points relais. Indiquez un repère (mosquée, pharmacie, couleur du portail) : le livreur enregistre votre adresse à la première livraison." },
 ];
 
+const NAV_ITEMS = [
+  { href: "#etapes", label: "Comment ça marche" },
+  { href: "#application", label: "Application" },
+  { href: "#depots", label: "Dépôts" },
+  { href: "#prix", label: "Prix" },
+  { href: "#questions", label: "Questions" },
+];
+
 const ext = { target: "_blank", rel: "noopener" } as const;
 
 function Icon({ d, children }: { d?: string; children?: React.ReactNode }) {
@@ -37,21 +45,16 @@ export default async function Home() {
     <>
       <Nav>
         <a href="#top" className="brand" aria-label="blue energy, accueil">
-          <span className="sym" aria-hidden="true" /><b>blue</b><small>energy</small>
+          <span className="sym" aria-hidden="true" /><b>blue energy</b>
         </a>
-        <nav className="links" id="menu">
-          <a href="#etapes">Comment ça marche</a>
-          <a href="#application">Application</a>
-          <a href="#depots">Dépôts</a>
-          <a href="#prix">Prix</a>
-          <a href="#questions">Questions</a>
-        </nav>
+        <NavLinks items={NAV_ITEMS} cta={WHATSAPP_URL ? { href: WHATSAPP_URL, label: "Commander", external: true } : { href: "#commander", label: "Commander" }} />
         {WHATSAPP_URL
           ? <a className="btn btn-primary nav-cta" href={WHATSAPP_URL} {...ext}>Commander</a>
           : <a className="btn btn-primary nav-cta" href="#commander">Commander</a>}
       </Nav>
 
       <main>
+        <div className="aurora" aria-hidden="true" />
         {/* Accueil */}
         <section className="hero wrap">
           <div className="hero-text">
@@ -80,17 +83,17 @@ export default async function Home() {
 
         {/* Promesse */}
         <section className="wrap promise">
-          <Reveal as="article" className="card">
+          <Reveal as="article" className="card" delay={0}>
             <span className="ic"><Icon><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7" /><circle cx="7" cy="17.5" r="1.8" /><circle cx="17" cy="17.5" r="1.8" /></Icon></span>
             <h3>Livré.</h3>
             <p>Chez vous, à l&apos;heure annoncée, par un livreur en tenue bleue avec un badge nominatif.</p>
           </Reveal>
-          <Reveal as="article" className="card">
+          <Reveal as="article" className="card" delay={100}>
             <span className="ic"><Icon><path d="M12 3v18M5 21h14M5 6h14" /><path d="m5 6-3 7a3 3 0 0 0 6 0zM19 6l-3 7a3 3 0 0 0 6 0z" /></Icon></span>
             <h3>Pesé.</h3>
             <p>La bouteille est pesée devant vous. Le poids constaté figure sur votre reçu numérique.</p>
           </Reveal>
-          <Reveal as="article" className="card">
+          <Reveal as="article" className="card" delay={200}>
             <span className="ic"><Icon><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6z" /><path d="m9 12 2 2 4-4" /></Icon></span>
             <h3>Sécurisé.</h3>
             <p>Détendeur, tuyau et joint contrôlés gratuitement à chaque passage.</p>
@@ -165,15 +168,15 @@ export default async function Home() {
           <div className="prices">
             <Reveal as="article" className="price">
               <header><h3>6 kg</h3><span className="tag">Petit foyer</span></header>
-              <p className="amount"><b>{gnf(prices.kg6.refill_price)}</b> <small>GNF</small></p>
+              <p className="amount"><b><CountUp value={prices.kg6.refill_price} /></b> <small>GNF</small></p>
               <ul><li>Pesée devant vous</li><li>Contrôle du détendeur offert</li><li>Reçu numérique</li></ul>
             </Reveal>
-            <Reveal as="article" className="price dark">
+            <Reveal as="article" className="price dark" delay={100}>
               <header><h3>12,5 kg</h3><span className="tag solid">Le plus choisi</span></header>
-              <p className="amount"><b>{gnf(prices.kg12.refill_price)}</b> <small>GNF</small></p>
+              <p className="amount"><b><CountUp value={prices.kg12.refill_price} /></b> <small>GNF</small></p>
               <ul><li>Pesée devant vous</li><li>Contrôle du détendeur offert</li><li>Paiement Orange Money, MoMo ou espèces</li></ul>
             </Reveal>
-            <Reveal as="article" className="price alert">
+            <Reveal as="article" className="price alert" delay={200}>
               <span className="ic red"><Icon d="M5 3.5h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.6 6.6l1.4-2.3 4.5 1.8V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.1 1.5 1.5 0 0 1 5 3.5z" /></span>
               <h3>Fuite de gaz ?</h3>
               {SITE.emergencyPhone
@@ -204,15 +207,15 @@ export default async function Home() {
               <StoreLink kind="any" className="btn btn-primary big">Télécharger l&apos;application</StoreLink>
               {WHATSAPP_URL && <a className="btn btn-outline big" href={WHATSAPP_URL} {...ext}>WhatsApp {wa}</a>}
             </div>
-            <SoonNote />
           </Reveal>
         </section>
       </main>
+      <SoonNote />
 
       <footer className="foot">
         <div className="wrap foot-in">
           <div className="foot-brand">
-            <a href="#top" className="brand"><span className="sym" aria-hidden="true" /><b>blue</b><small>energy</small></a>
+            <a href="#top" className="brand"><span className="sym" aria-hidden="true" /><b>blue energy</b></a>
             <p>Livré. Pesé. Sécurisé.<br />Blue Energy SARL · Conakry, République de Guinée
               {SITE.rccm && <><br />RCCM : {SITE.rccm}</>}</p>
           </div>
